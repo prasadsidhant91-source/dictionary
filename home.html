@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>oxford.com</title>
+        <style>
+            .p1{
+                display:grid;
+                grid-template-rows:1fr 1fr 2fr;
+            }
+            .p2{
+                background-color:goldenrod;
+                height:120px;
+                color:white;
+                text-shadow:2px 0px 0px yellow;
+                text-align:center;
+                font-size:30px;
+                padding-top:30px;
+                font-weight:20px;
+            }
+            .p3{
+                vertical-align:center;
+                margin-top:20px;
+                margin-left:35%;
+            }
+            .p4{
+                height:40px;
+                width:200px;
+                font-size:20px;
+            }
+            .b1{
+                height:40px;
+                cursor:pointer;
+                background-color:blue;
+                font-size:18px;
+                color:orange;
+                transition:height 0.4s,width 0.4s,font-size 0.5s,background-color 0.4s;
+            }
+            .b1:active{
+                width:80pxpx;
+                font-size:16px;
+                height:30px;
+            }
+            .p5{
+                background-color:lightcoral;
+                color:white;
+                font-size:31px;
+                text-decoration:underline;
+                height:400px;
+                text-align:center;
+                width:100%;
+            }
+
+        </style>
+        
+    </head>
+    <body>
+        <div class="p1">
+            <div  class="p2" style="text-decoration: underline">Welcome to BHARTIYE SABDKOSH'ENGLISH</div>
+            <div class="p3">
+                <input class="p4" id="p4a" placeholder="Enter your word"></input>
+                <button class="b1" id="b1a">search</button>
+            </div>
+            <div id="p5a" class="p5"> </div>
+        </div>
+        <script>
+            const button=document.getElementById("b1a");
+            button.addEventListener("click",async function(){
+                const a=document.getElementById("p4a").value;
+                try{
+                    const data=await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${a}`);
+                    if(!data.ok){
+                        throw new Error("word not found!");
+                    }
+                    else{
+                    const response=await data.json();
+                    const meaning=response[0].meanings[0].definitions[0].definition;
+                    document.getElementById("p5a").textContent=meaning;
+                    }
+                }
+                catch(error){
+                    console.log("Word not found!");
+                }
+            })
+        </script>
+    </body>
+</html>
