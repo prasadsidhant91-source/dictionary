@@ -1,2 +1,2 @@
 # dictionary
-Online dicitionary 
+Basic online dictionary 
